@@ -64,7 +64,7 @@ Your key is stored in the macOS Keychain. Your chats, memory and settings stay o
 ## Then
 
 - **Settings › Connections** lists what it can use: Mail, Calendar, Reminders, Notes, files, an Obsidian vault and more. Each one does nothing until macOS grants permission (it asks the first time) or until you set it up. Switch off any you don't want it to have.
-- **Its own browser:** the hand button next to the message field opens it beside the chat, with up to 6 tabs you share. It browses on its own logins, and you can browse and log in there too.
+- **Its own browser:** the hand button (a globe) next to the message field opens it beside the chat, with up to 6 tabs you share. It browses on its own logins, and you can browse and log in there too.
 - **Changes need your approval.** Anything that changes something (sending, moving or deleting) shows an **Allow / Deny** card first.
 - **Settings › Channels:** connect your own Telegram bot (made with @BotFather) or Discord bot to talk to it from your phone.
 - **Agents (optional):** small programs it builds for you. They need Claude Code, Codex CLI or Gemini CLI installed and logged in, and they spend that account's money. Every build asks you first, within a budget you set.
