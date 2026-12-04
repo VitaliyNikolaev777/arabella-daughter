@@ -1,6 +1,6 @@
 # Arabella
 
-An AI assistant that lives on your Mac. It chats with you, reads your mail and calendar, keeps your tasks and notes, answers on Telegram and Discord, and builds small helper programs for you. Choose who lives there: **Maya** (warm, organised), **Kip** (deadpan, efficient) or **Barnaby** (cheerful, eager). It's an early release for enthusiasts, not a polished product. Have fun, and expect rough edges.
+An AI assistant that lives on your Mac. It chats with you, reads your mail and calendar, keeps your tasks and notes, answers on Telegram and Discord, and builds small helper programs for you. Choose who lives there: **Maya** (warm, organised), **Kip** (deadpan, efficient), **Barnaby** (cheerful, eager), **Arabella** (the original dramatic demon) or **Rina** (an AI who's proud of it). It's an early release for enthusiasts, not a polished product. Have fun, and expect rough edges.
 
 This repo holds **releases only**: the app, this guide and the installer. The source code isn't public.
 
@@ -64,6 +64,7 @@ Your key is stored in the macOS Keychain. Your chats, memory and settings stay o
 ## Then
 
 - **Settings › Connections** lists what it can use: Mail, Calendar, Reminders, Notes, files, an Obsidian vault and more. Each one does nothing until macOS grants permission (it asks the first time) or until you set it up. Switch off any you don't want it to have.
+- **Its own browser:** the hand button next to the message field opens it beside the chat, with up to 6 tabs you share. It browses on its own logins, and you can browse and log in there too.
 - **Changes need your approval.** Anything that changes something (sending, moving or deleting) shows an **Allow / Deny** card first.
 - **Settings › Channels:** connect your own Telegram bot (made with @BotFather) or Discord bot to talk to it from your phone.
 - **Agents (optional):** small programs it builds for you. They need Claude Code, Codex CLI or Gemini CLI installed and logged in, and they spend that account's money. Every build asks you first, within a budget you set.
@@ -73,7 +74,6 @@ Your key is stored in the macOS Keychain. Your chats, memory and settings stay o
 These arrive with the Apple-signed release:
 
 - **Pocket Pass:** a private phone page for your assistant, end-to-end encrypted, no Telegram needed. Plans and prices are at [arabella.vrnik.com/pricing](https://arabella.vrnik.com/pricing). Until then, Pocket is free during early access.
-- **Arabella, the unlockable character:** the original dramatic demon, as a fourth character next to Maya, Kip and Barnaby.
 
 Want **a character of your own**, built for you? Menu bar › **Order a custom Arabella…**, or write to [arabella@vrnik.com](mailto:arabella@vrnik.com).
 
