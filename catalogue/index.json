@@ -1,0 +1,2049 @@
+{
+ "schema": "arabella.catalogue/v1",
+ "generated": "2026-12-06T02:17:38Z",
+ "templates": [
+  {
+   "id": "abacus",
+   "name": "Abacus",
+   "version": "1.0.0",
+   "kind": "tool",
+   "summary": "Safe calculator: evaluates arithmetic expressions, tallies lists of numbers (count, sum, average, min, max) and works out percentages. Offline, never runs code.",
+   "needs": [
+    "python3"
+   ],
+   "optional_needs": null,
+   "keys": [],
+   "min_app": "0.9.0",
+   "settings": [
+    {
+     "key": "precision",
+     "type": "integer",
+     "label": "Decimal places",
+     "help": "How many decimal places results keep (trailing zeros are dropped)",
+     "min": 0,
+     "max": 15,
+     "example": 2
+    },
+    {
+     "key": "group_digits",
+     "type": "bool",
+     "label": "Group thousands",
+     "help": "Show 1,234,567.5 instead of 1234567.5 in plain-text results",
+     "example": true
+    }
+   ],
+   "file": "abacus-1.0.0.zip",
+   "size": 12794,
+   "sha256": "7483082a2764ec48425515ed74d6f845d07640d09a9ebbd1a54f4cd3febd4411"
+  },
+  {
+   "id": "argus",
+   "name": "Argus",
+   "version": "1.0.0",
+   "kind": "courier",
+   "summary": "Web stats courier: brings your Google Analytics 4 traffic (sites, sources, top pages) and Search Console searches into Mercury, read-only, for every site you share with your own service account.",
+   "needs": [
+    "python3"
+   ],
+   "optional_needs": null,
+   "keys": [
+    "google-service-account"
+   ],
+   "min_app": "0.9.0",
+   "settings": [
+    {
+     "key": "properties",
+     "type": "list",
+     "label": "Only these GA4 properties",
+     "help": "GA4 property ids (digits, from Admin > Property details), one per line. Empty = every property shared with the service account.",
+     "example": [
+      "123456789"
+     ]
+    },
+    {
+     "key": "exclude_properties",
+     "type": "list",
+     "label": "Skip these GA4 properties",
+     "help": "GA4 property ids never to sync",
+     "example": [
+      "987654321"
+     ]
+    },
+    {
+     "key": "names",
+     "type": "object",
+     "label": "Site names",
+     "help": "Friendly name per GA4 property id; otherwise GA4's display name is used",
+     "example": {
+      "123456789": "My blog"
+     }
+    },
+    {
+     "key": "search_console",
+     "type": "object",
+     "label": "Search Console sites",
+     "help": "GA4 property id -> its Search Console site ('sc-domain:example.com' or 'https://www.example.com/'). Properties without one get no search data.",
+     "example": {
+      "123456789": "sc-domain:example.com"
+     }
+    },
+    {
+     "key": "tables",
+     "type": "list",
+     "label": "What to collect",
+     "help": "site_daily = totals per site; sources_daily = where visitors came from; pages_daily = top pages; search_daily = Google searches",
+     "choices": [
+      "site_daily",
+      "sources_daily",
+      "pages_daily",
+      "search_daily"
+     ],
+     "example": [
+      "site_daily",
+      "sources_daily",
+      "pages_daily",
+      "search_daily"
+     ]
+    },
+    {
+     "key": "ga4_days",
+     "type": "integer",
+     "label": "GA4 days re-pulled each run",
+     "help": "Recent days fetched again on every run (GA4 keeps processing late events)",
+     "min": 1,
+     "max": 30,
+     "example": 3
+    },
+    {
+     "key": "search_days",
+     "type": "integer",
+     "label": "Search Console days re-pulled each run",
+     "help": "Search Console reports with a lag of a few days",
+     "min": 1,
+     "max": 30,
+     "example": 5
+    },
+    {
+     "key": "max_backfill_days",
+     "type": "integer",
+     "label": "Longest backfill (days)",
+     "min": 1,
+     "max": 480,
+     "example": 90
+    },
+    {
+     "key": "pages_cap",
+     "type": "integer",
+     "label": "Top pages kept per day",
+     "min": 1,
+     "max": 10000,
+     "example": 200
+    },
+    {
+     "key": "keychain_service",
+     "type": "text",
+     "label": "Keychain service",
+     "help": "Where the service-account key is stored (advanced)",
+     "example": "google-service-account"
+    },
+    {
+     "key": "keychain_account",
+     "type": "text",
+     "label": "Keychain account",
+     "help": "Advanced",
+     "example": "argus"
+    }
+   ],
+   "file": "argus-1.0.0.zip",
+   "size": 27362,
+   "sha256": "96fa2957ba1d5b2a157da2071ec379db68aba95df0a6c27073f342196169cb5a"
+  },
+  {
+   "id": "astaroth",
+   "name": "Astaroth",
+   "version": "1.0.0",
+   "kind": "tool",
+   "summary": "Tic-tac-toe with your companion: keeps a validated board, checks every move, and sends her a letter (with a board page for the canvas) when it's her turn or the game ends. No network.",
+   "needs": [
+    "python3"
+   ],
+   "optional_needs": null,
+   "keys": [],
+   "min_app": "0.9.0",
+   "settings": [
+    {
+     "key": "first_player",
+     "type": "choice",
+     "label": "Who opens each game",
+     "help": "mortal = you (X) move first; companion = she (O) moves first",
+     "choices": [
+      "mortal",
+      "companion"
+     ],
+     "example": "mortal"
+    },
+    {
+     "key": "companion_name",
+     "type": "text",
+     "label": "Companion's name",
+     "help": "How letters and the board page name the O player",
+     "example": "Arabella"
+    },
+    {
+     "key": "letters",
+     "type": "bool",
+     "label": "Send letters",
+     "help": "Drop a letter to her on each of your moves and when a game ends",
+     "example": true
+    },
+    {
+     "key": "board_page",
+     "type": "bool",
+     "label": "Board page",
+     "help": "Draw pages/board.html with each letter, for her canvas",
+     "example": true
+    }
+   ],
+   "file": "astaroth-1.0.0.zip",
+   "size": 16200,
+   "sha256": "fb69f027e916b07a7d5ff73a32c4a77da3c3205b52200d130b70035d8dbf98ad"
+  },
+  {
+   "id": "augur",
+   "name": "Augur",
+   "version": "1.0.0",
+   "kind": "courier",
+   "summary": "Hourly courier that names the single hottest topic in the social posts Corvus gathers, ranked by how many different people carry it. Works with no AI; can ask a local claude CLI if you have one.",
+   "needs": [
+    "python3"
+   ],
+   "optional_needs": null,
+   "keys": [],
+   "min_app": "0.9.0",
+   "settings": [
+    {
+     "key": "topic_domain",
+     "type": "text",
+     "label": "Topic domain",
+     "help": "What kind of topic to look for, e.g. 'any', 'politics', 'football', 'technology'. Used to word the result and, with claude on, to choose among the top clusters.",
+     "example": "any"
+    },
+    {
+     "key": "domain_keywords",
+     "type": "list",
+     "label": "Only posts mentioning",
+     "help": "Optional. One word or phrase per line; when set, only posts that mention at least one of them are ranked. Leave empty to rank everything.",
+     "example": [
+      "election",
+      "senate",
+      "budget"
+     ]
+    },
+    {
+     "key": "language",
+     "type": "choice",
+     "label": "Language of the posts",
+     "help": "Picks the common words to ignore when grouping posts, and the language of the one-line reason. 'any' ignores the common words of all of them.",
+     "choices": [
+      "any",
+      "en",
+      "pt",
+      "es",
+      "fr",
+      "de",
+      "it",
+      "ru"
+     ],
+     "example": "any"
+    },
+    {
+     "key": "extra_stopwords",
+     "type": "list",
+     "label": "Extra words to ignore",
+     "help": "Words that should never become a topic (your own name, a brand, a filler word).",
+     "example": [
+      "today",
+      "breaking"
+     ]
+    },
+    {
+     "key": "ignore_hashtags",
+     "type": "text",
+     "label": "Hashtags to ignore (pattern)",
+     "help": "A regular expression; hashtags that match it (follow trains, day counters) never become a topic.",
+     "example": "(?i)(siga|segue|sdv|follow|\\d+dias|dia\\d+)"
+    },
+    {
+     "key": "source_tables",
+     "type": "list",
+     "label": "Source tables",
+     "help": "Mercury tables holding the posts to rank (Corvus's by default).",
+     "example": [
+      "src_corvus__bluesky_posts",
+      "src_corvus__tweets"
+     ]
+    },
+    {
+     "key": "store_path",
+     "type": "text",
+     "label": "Mercury store file",
+     "help": "Leave empty to find Mercury's local store automatically.",
+     "example": ""
+    },
+    {
+     "key": "fresh_hours",
+     "type": "integer",
+     "label": "Fresh window (hours)",
+     "help": "Rank posts from the last N hours first.",
+     "min": 1,
+     "max": 48,
+     "example": 6
+    },
+    {
+     "key": "wide_hours",
+     "type": "integer",
+     "label": "Wide window (hours)",
+     "help": "Widen to this many hours when the fresh window is thin. Older posts are never counted.",
+     "min": 1,
+     "max": 168,
+     "example": 24
+    },
+    {
+     "key": "min_posts_before_widen",
+     "type": "integer",
+     "label": "Posts needed before widening",
+     "help": "If the fresh window has fewer posts than this, use the wide window.",
+     "min": 0,
+     "max": 100000,
+     "example": 30
+    },
+    {
+     "key": "recency_hours",
+     "type": "integer",
+     "label": "Recent bonus window (hours)",
+     "min": 0,
+     "max": 48,
+     "example": 2
+    },
+    {
+     "key": "recency_weight",
+     "type": "number",
+     "label": "Recent bonus weight",
+     "help": "Posts inside the recent window count this many times more.",
+     "min": 1,
+     "max": 10,
+     "example": 1.5
+    },
+    {
+     "key": "strong_min_authors",
+     "type": "integer",
+     "label": "Authors for a strong topic",
+     "min": 2,
+     "max": 1000,
+     "example": 5
+    },
+    {
+     "key": "weak_min_authors",
+     "type": "integer",
+     "label": "Authors for a topic to count at all",
+     "min": 1,
+     "max": 1000,
+     "example": 3
+    },
+    {
+     "key": "top_groups",
+     "type": "integer",
+     "label": "Candidate topics",
+     "help": "How many top clusters are considered (and shown to claude, when on).",
+     "min": 1,
+     "max": 20,
+     "example": 5
+    },
+    {
+     "key": "stale_hours",
+     "type": "integer",
+     "label": "Stale after (hours)",
+     "min": 1,
+     "max": 168,
+     "example": 2
+    },
+    {
+     "key": "use_claude",
+     "type": "bool",
+     "label": "Ask the claude CLI to choose",
+     "help": "Optional. Needs the claude command-line tool installed and signed in. Off: Augur names the topic itself from the top-ranked words and posts.",
+     "example": false
+    },
+    {
+     "key": "claude_bin",
+     "type": "text",
+     "label": "claude CLI path",
+     "help": "Leave empty to look on PATH and in the usual install places.",
+     "example": ""
+    }
+   ],
+   "file": "augur-1.0.0.zip",
+   "size": 33497,
+   "sha256": "8cae3a3e57eaa51cdc2217a3cb85cc8123ca5c9e14753d6778b61f06317a3eb2"
+  },
+  {
+   "id": "beelzebub",
+   "name": "Beelzebub",
+   "version": "1.0.0",
+   "kind": "life",
+   "summary": "Food and macro ledger: meals from words or photos with kcal/protein/fat/carbs against daily targets, drinks and sober streaks, and optional smoking tracking (cigarettes, vapes, heated tobacco).",
+   "needs": [
+    "python3"
+   ],
+   "optional_needs": null,
+   "keys": [],
+   "min_app": "0.9.0",
+   "settings": [
+    {
+     "key": "daily_targets",
+     "type": "object",
+     "label": "Daily targets by day type",
+     "help": "Per day type: kcal (a cap to stay under), protein_g (a floor to hit), fat_g and carbs_g (caps; 0 = not tracked). Merged per day type; null removes one.",
+     "example": {
+      "default": {
+       "kcal": 2000,
+       "protein_g": 140,
+       "fat_g": 70,
+       "carbs_g": 220
+      }
+     }
+    },
+    {
+     "key": "default_day_type",
+     "type": "text",
+     "label": "Day type used when none is given",
+     "help": "One of the day types in daily_targets.",
+     "example": "default"
+    },
+    {
+     "key": "meal_hours",
+     "type": "object",
+     "label": "Meal-time windows",
+     "help": "Hours [start, end) used to guess breakfast, lunch and dinner; any other time is a snack.",
+     "example": {
+      "breakfast": [
+       5,
+       11
+      ],
+      "lunch": [
+       11,
+       16
+      ],
+      "dinner": [
+       18,
+       23
+      ]
+     }
+    },
+    {
+     "key": "drinks_enabled",
+     "type": "bool",
+     "label": "Track alcoholic drinks and sober streaks",
+     "example": true
+    },
+    {
+     "key": "smoking_enabled",
+     "type": "bool",
+     "label": "Track smoking",
+     "help": "Counts, burn rate and smoke-free streaks for the products below.",
+     "example": false
+    },
+    {
+     "key": "smoking_products",
+     "type": "object",
+     "label": "Smoking products",
+     "help": "A list of known ids (cigarettes, vape, pod-vape, e-liquid, heated-tobacco, cigars, rolling-tobacco, cigarette-packs, pipe, nicotine-pouches, hookah) or objects {id, label, track: count|finished, unit, daily_limit}.",
+     "example": [
+      "cigarettes",
+      "vape"
+     ]
+    }
+   ],
+   "file": "beelzebub-1.0.0.zip",
+   "size": 48401,
+   "sha256": "4177ad6f65bb318e34832ff48ee53068a2933b302081211407e25d7c9266fe28"
+  },
+  {
+   "id": "bubo",
+   "name": "Bubo",
+   "version": "1.1.0",
+   "kind": "courier",
+   "summary": "News courier: gathers articles and posts on any topics you choose, from RSS feeds and Bluesky, sorted into your own categories, with Bluesky topic trends and an optional league table.",
+   "needs": [
+    "python3"
+   ],
+   "optional_needs": null,
+   "keys": [
+    "bluesky-app-password"
+   ],
+   "min_app": "0.9.0",
+   "settings": [
+    {
+     "key": "preset",
+     "type": "choice",
+     "label": "Starting setup",
+     "choices": [
+      "custom",
+      "tech",
+      "football",
+      "formula-1",
+      "science",
+      "crypto",
+      "local-news"
+     ],
+     "help": "Pick a setup to replace the feeds, keywords, categories and topics with its own; 'custom' means you've tailored them yourself.",
+     "example": "tech"
+    },
+    {
+     "key": "feeds",
+     "type": "object",
+     "label": "RSS / Atom feeds",
+     "help": "JSON list. Each feed is a URL in quotes, or {\"url\": ..., \"name\": ..., \"filter\": [words one must appear], \"exclude\": [words], \"default_category\": ..., \"lang\": \"en\", \"accept_language\": \"en-US,en;q=0.9\"}.",
+     "example": [
+      "https://hnrss.org/frontpage",
+      {
+       "url": "https://feeds.bbci.co.uk/sport/rss.xml",
+       "name": "bbc-sport",
+       "filter": [
+        "football"
+       ],
+       "default_category": "football"
+      }
+     ]
+    },
+    {
+     "key": "bluesky",
+     "type": "bool",
+     "label": "Search Bluesky",
+     "help": "Needs a Bluesky handle and an app password in the Keychain (see Tailoring). Without them Bluesky is skipped and feeds still work.",
+     "example": true
+    },
+    {
+     "key": "keywords",
+     "type": "list",
+     "label": "Bluesky keywords",
+     "help": "One search per keyword (Bluesky search has no OR). Found posts become items.",
+     "example": [
+      "formula 1",
+      "football"
+     ]
+    },
+    {
+     "key": "topics",
+     "type": "object",
+     "label": "Bluesky topics (trends)",
+     "help": "JSON list of {\"id\", \"label\", \"queries\": [1-5 searches], \"langs\": [optional]}. Each sync counts posts, people and reactions per topic over the last trend_hours and says rising, falling, steady or new.",
+     "example": [
+      {
+       "id": "ai",
+       "label": "AI",
+       "queries": [
+        "artificial intelligence",
+        "LLM"
+       ]
+      }
+     ]
+    },
+    {
+     "key": "language",
+     "type": "choice",
+     "label": "Language",
+     "help": "Bluesky posts in this language only (topics may set their own langs); feeds that declare another language are skipped.",
+     "choices": [
+      "any",
+      "en",
+      "pt",
+      "es",
+      "de",
+      "fr",
+      "it",
+      "nl",
+      "ru",
+      "uk",
+      "pl",
+      "ja",
+      "ko",
+      "zh"
+     ],
+     "example": "any"
+    },
+    {
+     "key": "categories",
+     "type": "object",
+     "label": "Categories",
+     "help": "Category name -> words, or {\"words\": [...], \"not\": [phrases that don't count]}, checked in order against the title and text. The first match wins.",
+     "example": {
+      "transfers": {
+       "words": [
+        "transfer",
+        "signs"
+       ],
+       "not": [
+        "signs of"
+       ]
+      },
+      "science": [
+       "space",
+       "NASA"
+      ]
+     }
+    },
+    {
+     "key": "default_category",
+     "type": "text",
+     "label": "Default category",
+     "help": "For items that match no category (a feed's own default_category comes first).",
+     "example": "general"
+    },
+    {
+     "key": "feed_categories",
+     "type": "object",
+     "label": "Fixed category per feed",
+     "help": "Optional: feed name or URL -> category; every item of that feed gets it instead of the word rules.",
+     "example": {
+      "hnrss": "tech"
+     }
+    },
+    {
+     "key": "bluesky_max_pages",
+     "type": "integer",
+     "label": "Bluesky pages per keyword",
+     "help": "Up to 100 posts per page.",
+     "min": 1,
+     "max": 10,
+     "example": 2
+    },
+    {
+     "key": "trend_hours",
+     "type": "integer",
+     "label": "Trend window (hours)",
+     "help": "How far back each topic scan looks.",
+     "min": 1,
+     "max": 48,
+     "example": 6
+    },
+    {
+     "key": "first_run_hours",
+     "type": "integer",
+     "label": "First run looks back (hours)",
+     "min": 1,
+     "max": 720,
+     "example": 24
+    },
+    {
+     "key": "standings",
+     "type": "object",
+     "label": "League table (optional)",
+     "help": "{\"enabled\": true, \"competition\": \"PL\"}: a league table from football-data.org (free key, see Tailoring). Competitions: PL (Premier League), ELC (Championship), BL1 (Bundesliga), SA (Serie A), PD (La Liga (Primera Division)), FL1 (Ligue 1), DED (Eredivisie), PPL (Primeira Liga), BSA (Campeonato Brasileiro Serie A).",
+     "example": {
+      "enabled": false,
+      "competition": "PL"
+     }
+    },
+    {
+     "key": "presets",
+     "type": "object",
+     "label": "Setups (advanced)",
+     "help": "Named setups that `preset` can apply: {label, description, language, feeds, feed_categories, keywords, categories, default_category, topics}. Merged per name; null removes one.",
+     "example": {
+      "my-club": {
+       "label": "My club",
+       "feeds": [],
+       "keywords": [
+        "my club"
+       ],
+       "categories": {},
+       "topics": [
+        {
+         "id": "club",
+         "label": "My club",
+         "queries": [
+          "my club"
+         ]
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "file": "bubo-1.1.0.zip",
+   "size": 65807,
+   "sha256": "d9ff9927f01644a7fa2bf67fc592d7a6facbd1e31b18e4a6c73d56da21e2af92"
+  },
+  {
+   "id": "bubo-server",
+   "name": "Bubo (server)",
+   "version": "1.0.0",
+   "kind": "courier",
+   "summary": "Bubo on your own Linux server (a VPS or home server): gathers news from RSS feeds and Bluesky around the clock while the Mac sleeps; Mercury picks it up over ssh.",
+   "needs": [
+    "python3"
+   ],
+   "optional_needs": null,
+   "keys": [
+    "bluesky-app-password"
+   ],
+   "min_app": "0.9.0",
+   "settings": [
+    {
+     "key": "preset",
+     "type": "choice",
+     "label": "Starting setup",
+     "choices": [
+      "custom",
+      "tech",
+      "football",
+      "formula-1",
+      "science",
+      "crypto",
+      "local-news"
+     ],
+     "help": "Pick a setup to replace the feeds, keywords, categories and topics with its own; 'custom' means you've tailored them yourself.",
+     "example": "tech"
+    },
+    {
+     "key": "feeds",
+     "type": "object",
+     "label": "RSS / Atom feeds",
+     "help": "JSON list. Each feed is a URL in quotes, or {\"url\": ..., \"name\": ..., \"filter\": [words one must appear], \"exclude\": [words], \"default_category\": ..., \"lang\": \"en\", \"accept_language\": \"en-US,en;q=0.9\"}.",
+     "example": [
+      "https://hnrss.org/frontpage",
+      {
+       "url": "https://feeds.bbci.co.uk/sport/rss.xml",
+       "name": "bbc-sport",
+       "filter": [
+        "football"
+       ],
+       "default_category": "football"
+      }
+     ]
+    },
+    {
+     "key": "bluesky",
+     "type": "bool",
+     "label": "Search Bluesky",
+     "help": "Needs a Bluesky handle and an app password in the Keychain (see Tailoring). Without them Bluesky is skipped and feeds still work.",
+     "example": true
+    },
+    {
+     "key": "keywords",
+     "type": "list",
+     "label": "Bluesky keywords",
+     "help": "One search per keyword (Bluesky search has no OR). Found posts become items.",
+     "example": [
+      "formula 1",
+      "football"
+     ]
+    },
+    {
+     "key": "topics",
+     "type": "object",
+     "label": "Bluesky topics (trends)",
+     "help": "JSON list of {\"id\", \"label\", \"queries\": [1-5 searches], \"langs\": [optional]}. Each sync counts posts, people and reactions per topic over the last trend_hours and says rising, falling, steady or new.",
+     "example": [
+      {
+       "id": "ai",
+       "label": "AI",
+       "queries": [
+        "artificial intelligence",
+        "LLM"
+       ]
+      }
+     ]
+    },
+    {
+     "key": "language",
+     "type": "choice",
+     "label": "Language",
+     "help": "Bluesky posts in this language only (topics may set their own langs); feeds that declare another language are skipped.",
+     "choices": [
+      "any",
+      "en",
+      "pt",
+      "es",
+      "de",
+      "fr",
+      "it",
+      "nl",
+      "ru",
+      "uk",
+      "pl",
+      "ja",
+      "ko",
+      "zh"
+     ],
+     "example": "any"
+    },
+    {
+     "key": "categories",
+     "type": "object",
+     "label": "Categories",
+     "help": "Category name -> words, or {\"words\": [...], \"not\": [phrases that don't count]}, checked in order against the title and text. The first match wins.",
+     "example": {
+      "transfers": {
+       "words": [
+        "transfer",
+        "signs"
+       ],
+       "not": [
+        "signs of"
+       ]
+      },
+      "science": [
+       "space",
+       "NASA"
+      ]
+     }
+    },
+    {
+     "key": "default_category",
+     "type": "text",
+     "label": "Default category",
+     "help": "For items that match no category (a feed's own default_category comes first).",
+     "example": "general"
+    },
+    {
+     "key": "feed_categories",
+     "type": "object",
+     "label": "Fixed category per feed",
+     "help": "Optional: feed name or URL -> category; every item of that feed gets it instead of the word rules.",
+     "example": {
+      "hnrss": "tech"
+     }
+    },
+    {
+     "key": "bluesky_max_pages",
+     "type": "integer",
+     "label": "Bluesky pages per keyword",
+     "help": "Up to 100 posts per page.",
+     "min": 1,
+     "max": 10,
+     "example": 2
+    },
+    {
+     "key": "trend_hours",
+     "type": "integer",
+     "label": "Trend window (hours)",
+     "help": "How far back each topic scan looks.",
+     "min": 1,
+     "max": 48,
+     "example": 6
+    },
+    {
+     "key": "first_run_hours",
+     "type": "integer",
+     "label": "First run looks back (hours)",
+     "min": 1,
+     "max": 720,
+     "example": 24
+    },
+    {
+     "key": "standings",
+     "type": "object",
+     "label": "League table (optional)",
+     "help": "{\"enabled\": true, \"competition\": \"PL\"}: a league table from football-data.org (free key, see Tailoring). Competitions: PL (Premier League), ELC (Championship), BL1 (Bundesliga), SA (Serie A), PD (La Liga (Primera Division)), FL1 (Ligue 1), DED (Eredivisie), PPL (Primeira Liga), BSA (Campeonato Brasileiro Serie A).",
+     "example": {
+      "enabled": false,
+      "competition": "PL"
+     }
+    },
+    {
+     "key": "presets",
+     "type": "object",
+     "label": "Setups (advanced)",
+     "help": "Named setups that `preset` can apply: {label, description, language, feeds, feed_categories, keywords, categories, default_category, topics}. Merged per name; null removes one.",
+     "example": {
+      "my-club": {
+       "label": "My club",
+       "feeds": [],
+       "keywords": [
+        "my club"
+       ],
+       "categories": {},
+       "topics": [
+        {
+         "id": "club",
+         "label": "My club",
+         "queries": [
+          "my club"
+         ]
+        }
+       ]
+      }
+     }
+    },
+    {
+     "key": "collect_every_minutes",
+     "type": "integer",
+     "label": "Collect every (minutes)",
+     "help": "How often the server's timer collects (install.sh reads it; cron rounds to 5, 10, 15, 20, 30 minutes or whole hours).",
+     "min": 5,
+     "max": 1440,
+     "example": 15
+    },
+    {
+     "key": "keep_days",
+     "type": "integer",
+     "label": "Keep on the server (days)",
+     "help": "Rows Mercury hasn't picked up are kept this long on the server, then dropped.",
+     "min": 1,
+     "max": 365,
+     "example": 14
+    }
+   ],
+   "file": "bubo-server-1.0.0.zip",
+   "size": 78967,
+   "sha256": "ba3a8d5bfb3222358ac96382fbf08b04bf34892c1d0759f68f63deecf4ffcc3a"
+  },
+  {
+   "id": "chronos",
+   "name": "Chronos",
+   "version": "1.0.0",
+   "kind": "tool",
+   "summary": "Clock imp: current time anywhere, timezone conversion, date differences with business days, calendar math and 'in 45 minutes' style relative times. Offline.",
+   "needs": [
+    "python3"
+   ],
+   "optional_needs": null,
+   "keys": [],
+   "min_app": "0.9.0",
+   "settings": [
+    {
+     "key": "timezone",
+     "type": "text",
+     "label": "Home timezone",
+     "help": "\"system\" to follow the Mac, or an IANA name. Used by 'now', and as the source zone when a plain time is converted without one.",
+     "example": "Europe/Lisbon"
+    },
+    {
+     "key": "workdays",
+     "type": "list",
+     "label": "Workdays",
+     "help": "Weekdays that count as business days",
+     "choices": [
+      "Mon",
+      "Tue",
+      "Wed",
+      "Thu",
+      "Fri",
+      "Sat",
+      "Sun"
+     ],
+     "example": [
+      "Mon",
+      "Tue",
+      "Wed",
+      "Thu",
+      "Fri"
+     ]
+    },
+    {
+     "key": "holidays",
+     "type": "list",
+     "label": "Holidays",
+     "help": "Dates (YYYY-MM-DD) that never count as business days, one per line",
+     "example": [
+      "2027-01-01",
+      "2027-12-25"
+     ]
+    }
+   ],
+   "file": "chronos-1.0.0.zip",
+   "size": 19148,
+   "sha256": "9dbc00060f725732be2603997e92e93e01be9bf2ef5e60470aa2ef89f5210167"
+  },
+  {
+   "id": "corvus",
+   "name": "Corvus",
+   "version": "1.0.0",
+   "kind": "courier",
+   "summary": "Trend courier: finds what people are saying right now about a topic you choose, from Bluesky (and optionally Reddit or X).",
+   "needs": [
+    "python3"
+   ],
+   "optional_needs": null,
+   "keys": [],
+   "min_app": "0.9.0",
+   "settings": [
+    {
+     "key": "topic",
+     "type": "text",
+     "label": "Topic",
+     "help": "What the chatter is about, in a few words. Used in descriptions and by the optional keyword cleaning.",
+     "example": "technology"
+    },
+    {
+     "key": "region",
+     "type": "text",
+     "label": "Country or region",
+     "help": "Optional. Bluesky has no country filter: pick the language and seed terms of that country; this label only guides the keyword cleaning.",
+     "example": ""
+    },
+    {
+     "key": "language",
+     "type": "choice",
+     "label": "Language",
+     "help": "Bluesky posts in this language only.",
+     "choices": [
+      "any",
+      "en",
+      "pt",
+      "es",
+      "de",
+      "fr",
+      "it",
+      "nl",
+      "ru",
+      "uk",
+      "pl",
+      "ja",
+      "ko",
+      "zh"
+     ],
+     "example": "en"
+    },
+    {
+     "key": "seed_terms",
+     "type": "list",
+     "label": "Seed terms",
+     "help": "Broad words searched on Bluesky to discover what is trending; the trending names and hashtags found in those posts become the run's keywords. The seed terms themselves are not keywords.",
+     "example": [
+      "technology",
+      "AI",
+      "software"
+     ]
+    },
+    {
+     "key": "fallback_keywords",
+     "type": "list",
+     "label": "Fallback keywords",
+     "help": "Used when live data is too thin (or Bluesky is off). A rotating daily selection is searched.",
+     "example": [
+      "artificial intelligence",
+      "cybersecurity"
+     ]
+    },
+    {
+     "key": "always_keywords",
+     "type": "list",
+     "label": "Always search",
+     "help": "Searched on every run, besides the trending ones.",
+     "example": [
+      "my favourite team"
+     ]
+    },
+    {
+     "key": "stopwords",
+     "type": "list",
+     "label": "Ignore words",
+     "help": "Words never taken as trending keywords (common English, Portuguese and Spanish words are already ignored).",
+     "example": [
+      "breaking"
+     ]
+    },
+    {
+     "key": "keywords_per_run",
+     "type": "integer",
+     "label": "Keywords per run",
+     "min": 1,
+     "max": 30,
+     "example": 10
+    },
+    {
+     "key": "window_hours",
+     "type": "integer",
+     "label": "Keep posts from the last (hours)",
+     "min": 1,
+     "max": 336,
+     "example": 72
+    },
+    {
+     "key": "seed_hours",
+     "type": "integer",
+     "label": "Trend window (hours)",
+     "help": "How recent the posts used to find trends are.",
+     "min": 1,
+     "max": 72,
+     "example": 6
+    },
+    {
+     "key": "bluesky",
+     "type": "bool",
+     "label": "Bluesky",
+     "help": "The main source. No account needed.",
+     "example": true
+    },
+    {
+     "key": "bluesky_max_pages",
+     "type": "integer",
+     "label": "Bluesky pages per keyword",
+     "help": "Pages after the first need a Bluesky login (see README).",
+     "min": 1,
+     "max": 5,
+     "example": 2
+    },
+    {
+     "key": "reddit",
+     "type": "bool",
+     "label": "Reddit",
+     "help": "Off by default: Reddit often refuses anonymous scripts.",
+     "example": false
+    },
+    {
+     "key": "reddit_subreddits",
+     "type": "list",
+     "label": "Subreddits",
+     "help": "Names without r/. Empty searches all of Reddit.",
+     "example": [
+      "technology"
+     ]
+    },
+    {
+     "key": "x",
+     "type": "bool",
+     "label": "X (Twitter)",
+     "help": "Off by default. Needs a local search command (x_command).",
+     "example": false
+    },
+    {
+     "key": "x_command",
+     "type": "list",
+     "label": "X search command",
+     "help": "Advanced: the program and arguments that search X for one keyword and print JSON. {keyword} and {limit} are filled in.",
+     "example": [
+      "/usr/local/bin/my-x-search",
+      "{keyword}",
+      "--limit",
+      "{limit}"
+     ]
+    },
+    {
+     "key": "claude_clean",
+     "type": "bool",
+     "label": "Clean keywords with Claude",
+     "help": "Optional: the local claude CLI may only fix spelling and merge duplicates in the trending keywords; it can never add one.",
+     "example": false
+    }
+   ],
+   "file": "corvus-1.0.0.zip",
+   "size": 45665,
+   "sha256": "c596e0ce0693cb1c00311ef057982058d0be09fcaad282f9c5d8b7d85ce06c5b"
+  },
+  {
+   "id": "eduardo",
+   "name": "Eduardo",
+   "version": "1.0.0",
+   "kind": "agent",
+   "summary": "Daily post drafter: takes the hottest topic from Augur and drafts short opinion posts for your project (or neutral ones), in your language and platform. Drafts only, never posts.",
+   "needs": [
+    "python3"
+   ],
+   "optional_needs": null,
+   "keys": [],
+   "min_app": "0.9.0",
+   "settings": [
+    {
+     "key": "brand_name",
+     "type": "text",
+     "label": "Project or brand name",
+     "help": "What the drafts promote. Leave empty for neutral drafts that promote nothing.",
+     "example": "Acme Notes"
+    },
+    {
+     "key": "brand_link",
+     "type": "url",
+     "label": "Project link",
+     "help": "Every draft carries this link's site name. Leave empty if there is none.",
+     "example": "https://acme.example"
+    },
+    {
+     "key": "brand_pitch",
+     "type": "text",
+     "label": "One-line pitch",
+     "help": "What the project is, in one line, so the drafts can mention it naturally (used with claude on).",
+     "example": "a free newsletter that compares how outlets cover the same story"
+    },
+    {
+     "key": "tone",
+     "type": "text",
+     "label": "Tone",
+     "help": "How the drafts should sound (used with claude on).",
+     "example": "sober, non-partisan, conversational"
+    },
+    {
+     "key": "language",
+     "type": "choice",
+     "label": "Language of the drafts",
+     "choices": [
+      "en",
+      "pt",
+      "es",
+      "fr",
+      "de"
+     ],
+     "example": "en"
+    },
+    {
+     "key": "platform",
+     "type": "choice",
+     "label": "Platform",
+     "help": "Sets the length limit: X 280, Bluesky 300, Threads and Mastodon 500, LinkedIn 3000 characters.",
+     "choices": [
+      "x",
+      "bluesky",
+      "threads",
+      "mastodon",
+      "linkedin"
+     ],
+     "example": "x"
+    },
+    {
+     "key": "max_chars",
+     "type": "integer",
+     "label": "Length limit override",
+     "help": "0 uses the platform's limit.",
+     "min": 0,
+     "max": 3000,
+     "example": 0
+    },
+    {
+     "key": "drafts",
+     "type": "integer",
+     "label": "Drafts per day",
+     "help": "Each draft takes a different angle (fact, both sides, question, why it matters, what to watch).",
+     "min": 1,
+     "max": 5,
+     "example": 3
+    },
+    {
+     "key": "min_authors",
+     "type": "integer",
+     "label": "Skip topics with fewer authors than",
+     "min": 1,
+     "max": 1000,
+     "example": 3
+    },
+    {
+     "key": "forbidden_terms",
+     "type": "list",
+     "label": "Never write",
+     "help": "Words, names or old links a draft must never contain.",
+     "example": [
+      "old-site.example"
+     ]
+    },
+    {
+     "key": "use_claude",
+     "type": "bool",
+     "label": "Draft with the claude CLI",
+     "help": "Optional. Needs the claude command-line tool installed and signed in. Off: Eduardo fills in built-in templates.",
+     "example": false
+    },
+    {
+     "key": "claude_bin",
+     "type": "text",
+     "label": "claude CLI path",
+     "help": "Leave empty to look on PATH and in the usual install places.",
+     "example": ""
+    },
+    {
+     "key": "augur_dir",
+     "type": "text",
+     "label": "Augur's folder",
+     "help": "Leave empty when Augur is installed next to Eduardo.",
+     "example": ""
+    },
+    {
+     "key": "schedule_time",
+     "type": "text",
+     "label": "Daily time (HH:MM)",
+     "help": "When the daily run happens, local time (used by install-agent.sh).",
+     "example": "08:15"
+    }
+   ],
+   "file": "eduardo-1.0.0.zip",
+   "size": 33957,
+   "sha256": "1fddb49212dcefa726389326575de60b0183fdb5efa9c402dab976e22b982835"
+  },
+  {
+   "id": "hermes",
+   "name": "Hermes",
+   "version": "1.0.0",
+   "kind": "agent",
+   "summary": "Application writer: turns a job listing and your master profile into a tailored ATS resume, cover letter and outreach message, with PDFs and an offline dashboard.",
+   "needs": [
+    "python3"
+   ],
+   "optional_needs": [
+    "cli:claude"
+   ],
+   "keys": [],
+   "min_app": "0.9.0",
+   "settings": [
+    {
+     "key": "profile_path",
+     "type": "text",
+     "label": "Master profile",
+     "help": "Your master resume in Markdown, relative to Hermes' folder (or an absolute path). Start from templates/master_profile.md: `hermes-run init-profile` copies it here.",
+     "example": "profile/master_profile.md"
+    },
+    {
+     "key": "language",
+     "type": "choice",
+     "label": "Writing language",
+     "choices": [
+      "job",
+      "English",
+      "Portuguese",
+      "Spanish",
+      "French",
+      "German",
+      "Italian",
+      "Dutch",
+      "Polish",
+      "Russian",
+      "Ukrainian",
+      "Turkish"
+     ],
+     "help": "job = write each application in the job listing's own language.",
+     "example": "job"
+    },
+    {
+     "key": "tone",
+     "type": "choice",
+     "label": "Tone",
+     "choices": [
+      "professional",
+      "warm",
+      "confident",
+      "concise",
+      "formal"
+     ],
+     "example": "professional"
+    },
+    {
+     "key": "resume_length",
+     "type": "choice",
+     "label": "Resume length",
+     "choices": [
+      "one_page",
+      "two_pages"
+     ],
+     "help": "one_page suits most roles; two_pages for senior or academic careers.",
+     "example": "one_page"
+    },
+    {
+     "key": "cover_letter_words",
+     "type": "integer",
+     "label": "Cover letter length (words)",
+     "min": 120,
+     "max": 600,
+     "example": 250
+    },
+    {
+     "key": "outreach_words",
+     "type": "integer",
+     "label": "Outreach message length (words)",
+     "min": 40,
+     "max": 200,
+     "example": 120
+    },
+    {
+     "key": "use_claude",
+     "type": "bool",
+     "label": "Write with Claude",
+     "help": "Use the local `claude` CLI (Claude Code) to write real tailored text. Off, or with the CLI missing, Hermes writes simple template drafts offline.",
+     "example": true
+    },
+    {
+     "key": "claude_model",
+     "type": "text",
+     "label": "Claude model",
+     "help": "Passed to `claude --model`, e.g. sonnet, opus, haiku. Empty = the CLI's default.",
+     "example": "sonnet"
+    },
+    {
+     "key": "markets",
+     "type": "list",
+     "label": "Places you'd work",
+     "help": "Cities, countries or regions, one per line. Jobs elsewhere are counted but not tailored in the daily run. Empty = anywhere.",
+     "example": [
+      "Lisbon",
+      "Portugal"
+     ]
+    },
+    {
+     "key": "remote_regions",
+     "type": "list",
+     "label": "Remote regions you can work from",
+     "help": "For remote jobs tied to a region (\"Remote, Europe\"). Empty = any remote job.",
+     "example": [
+      "Europe",
+      "EMEA"
+     ]
+    },
+    {
+     "key": "include_remote",
+     "type": "bool",
+     "label": "Remote jobs count",
+     "help": "With places set: also keep remote jobs (subject to the remote regions).",
+     "example": true
+    },
+    {
+     "key": "daily_limit",
+     "type": "integer",
+     "label": "Jobs tailored per daily run",
+     "min": 1,
+     "max": 50,
+     "example": 10
+    },
+    {
+     "key": "min_match",
+     "type": "integer",
+     "label": "Minimum keyword match (%)",
+     "help": "Jobs whose keywords overlap your profile less than this are only listed.",
+     "min": 0,
+     "max": 100,
+     "example": 35
+    },
+    {
+     "key": "lookback_days",
+     "type": "integer",
+     "label": "Daily run looks back (days)",
+     "min": 1,
+     "max": 14,
+     "example": 3
+    },
+    {
+     "key": "jobs_db",
+     "type": "text",
+     "label": "Job store (advanced)",
+     "help": "Where the daily run reads Plutus' jobs. Empty = Mercury's store in the app's support folder.",
+     "example": ""
+    },
+    {
+     "key": "tubal_dir",
+     "type": "text",
+     "label": "Tubal folder (advanced)",
+     "help": "Folder holding Tubal's tubal-convert, for PDFs. Empty = the tubal demon next to Hermes.",
+     "example": ""
+    }
+   ],
+   "file": "hermes-1.0.0.zip",
+   "size": 51074,
+   "sha256": "1b2cae3c79c0b74fe442943a939f54482af1201010eff92cbc510838d08ec83c"
+  },
+  {
+   "id": "mammon",
+   "name": "Mammon",
+   "version": "1.0.0",
+   "kind": "life",
+   "summary": "Savings ledger: track deposits toward one or more goals, in any currencies you choose, with an offline dashboard.",
+   "needs": [
+    "python3"
+   ],
+   "optional_needs": null,
+   "keys": [],
+   "min_app": "0.9.0",
+   "settings": [
+    {
+     "key": "title",
+     "type": "text",
+     "label": "Dashboard title",
+     "example": "Savings"
+    },
+    {
+     "key": "goals",
+     "type": "object",
+     "label": "Goals",
+     "help": "A list of goals: name, target (in the base currency), optional deadline YYYY-MM-DD and optional id. The first goal is where deposits go by default.",
+     "example": [
+      {
+       "name": "New laptop",
+       "target": 1500,
+       "deadline": "2027-06-30"
+      },
+      {
+       "name": "Rainy-day fund",
+       "target": 3000
+      }
+     ]
+    },
+    {
+     "key": "base_currency",
+     "type": "currency",
+     "label": "Base currency",
+     "help": "Goals and totals are counted in this currency",
+     "example": "USD"
+    },
+    {
+     "key": "rates",
+     "type": "object",
+     "label": "Other accepted currencies",
+     "help": "Currency code: how many units of it make 1 unit of the base currency. Fixed rates you set yourself (no internet); a deposit can also give its own --rate.",
+     "example": {
+      "EUR": 0.92,
+      "GBP": 0.79
+     }
+    },
+    {
+     "key": "monthly_target",
+     "type": "number",
+     "label": "Monthly saving target",
+     "help": "In the base currency; 0 turns it off",
+     "min": 0,
+     "example": 300
+    }
+   ],
+   "file": "mammon-1.0.0.zip",
+   "size": 17330,
+   "sha256": "c206cbacb90b1cb610faaa0435acebad9e1e45059424f0cd8bb432610d1c4661"
+  },
+  {
+   "id": "midas",
+   "name": "Midas",
+   "version": "1.0.0",
+   "kind": "courier",
+   "summary": "Ads courier: brings your Meta (Facebook and Instagram) ad results into Mercury every day, per campaign, ad set and ad: spend, reach, clicks, results and ROAS. Read-only.",
+   "needs": [
+    "python3"
+   ],
+   "optional_needs": null,
+   "keys": [
+    "meta-token"
+   ],
+   "min_app": "0.9.0",
+   "settings": [
+    {
+     "key": "ad_account_id",
+     "type": "text",
+     "label": "Ad account",
+     "help": "act_ followed by the number shown in Meta Ads Manager (the bare number works too). Empty until you set yours.",
+     "example": "act_123456789"
+    },
+    {
+     "key": "levels",
+     "type": "list",
+     "label": "Levels",
+     "help": "campaign, adset, ad: one Mercury table each",
+     "choices": [
+      "campaign",
+      "adset",
+      "ad"
+     ],
+     "example": [
+      "campaign",
+      "adset",
+      "ad"
+     ]
+    },
+    {
+     "key": "fields",
+     "type": "list",
+     "label": "Metrics",
+     "help": "Insights fields to fetch; columns for the others stay empty. 'actions' is needed for results and cost per result.",
+     "choices": [
+      "objective",
+      "spend",
+      "impressions",
+      "reach",
+      "frequency",
+      "clicks",
+      "ctr",
+      "cpc",
+      "cpm",
+      "actions",
+      "purchase_roas",
+      "cost_per_action_type"
+     ],
+     "example": [
+      "spend",
+      "impressions",
+      "reach",
+      "clicks",
+      "actions"
+     ]
+    },
+    {
+     "key": "sync_days",
+     "type": "integer",
+     "label": "Days re-pulled each run",
+     "help": "Meta revises attribution for several days",
+     "min": 1,
+     "max": 90,
+     "example": 7
+    },
+    {
+     "key": "max_backfill_days",
+     "type": "integer",
+     "label": "Longest backfill (days)",
+     "min": 1,
+     "max": 365,
+     "example": 90
+    },
+    {
+     "key": "api_version",
+     "type": "text",
+     "label": "Graph API version",
+     "help": "Advanced: change when Meta retires the current one",
+     "example": "v21.0"
+    },
+    {
+     "key": "keychain_service",
+     "type": "text",
+     "label": "Keychain service",
+     "help": "Where the token is stored (advanced)",
+     "example": "meta-token"
+    },
+    {
+     "key": "keychain_account",
+     "type": "text",
+     "label": "Keychain account",
+     "help": "Advanced",
+     "example": "midas"
+    }
+   ],
+   "file": "midas-1.0.0.zip",
+   "size": 32360,
+   "sha256": "0b61c6b19981c484963fc54e74f8ccbc7555065cfdaef25c673526fba72bcd31"
+  },
+  {
+   "id": "milfordcubicle",
+   "name": "Milford Cubicle",
+   "version": "1.0.0",
+   "kind": "life",
+   "summary": "Training log for any kind of exercise: your activities, units and weekly targets, routines logged by name, weekly progress reports.",
+   "needs": [
+    "python3"
+   ],
+   "optional_needs": null,
+   "keys": [],
+   "min_app": "0.9.0",
+   "settings": [
+    {
+     "key": "preset",
+     "type": "choice",
+     "label": "Starting setup",
+     "choices": [
+      "custom",
+      "starter",
+      "gym-3x",
+      "runner",
+      "yoga-mobility",
+      "physio-rehab",
+      "mixed",
+      "cyclist",
+      "swimmer",
+      "climber",
+      "martial-arts"
+     ],
+     "help": "Pick a setup to replace your activities and routines with it; 'custom' means you've tailored them yourself.",
+     "example": "starter"
+    },
+    {
+     "key": "activities",
+     "type": "object",
+     "label": "Activities and weekly targets",
+     "help": "One entry per activity id: label, unit (sessions, minutes, km, reps, or any short word), weekly_target (0 = tracked, no target), aliases. Merged per id; null removes one.",
+     "example": {
+      "yoga": {
+       "label": "Yoga",
+       "unit": "minutes",
+       "weekly_target": 120,
+       "aliases": [
+        "practice"
+       ]
+      }
+     }
+    },
+    {
+     "key": "routines",
+     "type": "object",
+     "label": "Routines",
+     "help": "Named sessions you log by key or alias: name, activity, aliases, exercises, optional amount (default amount in the activity's unit). Merged per key; null removes one.",
+     "example": {
+      "FLOW": {
+       "name": "Flow class",
+       "activity": "yoga",
+       "aliases": [
+        "flow"
+       ],
+       "amount": 45
+      }
+     }
+    },
+    {
+     "key": "journal_targets",
+     "type": "bool",
+     "label": "Honor targets from an older journal",
+     "help": "Weekly targets saved by an earlier `milford init` apply to the activities they name. Turned off automatically when you change activities.",
+     "example": true
+    },
+    {
+     "key": "presets",
+     "type": "object",
+     "label": "Setups (advanced)",
+     "help": "Named setups that `preset` can apply: {label, description, activities, routines}. Merged per name; null removes one.",
+     "example": {
+      "my-plan": {
+       "label": "My plan",
+       "activities": {
+        "swim": {
+         "label": "Swim",
+         "unit": "km",
+         "weekly_target": 3
+        }
+       },
+       "routines": {}
+      }
+     }
+    }
+   ],
+   "file": "milfordcubicle-1.0.0.zip",
+   "size": 39645,
+   "sha256": "ba741ef480768dbaf4e85472851fd140d74fdda2158fbd06992932eb41f74704"
+  },
+  {
+   "id": "minos",
+   "name": "Minos",
+   "version": "1.0.0",
+   "kind": "life",
+   "summary": "Evening check-in: your own daily scores, numbers like sleep or deep-work hours, a one-line note, and rolling averages.",
+   "needs": [
+    "python3"
+   ],
+   "optional_needs": null,
+   "keys": [],
+   "min_app": "0.9.0",
+   "settings": [
+    {
+     "key": "scores",
+     "type": "object",
+     "label": "Scores",
+     "help": "Subjective whole-number scores: key, label, min, max (default scale 1-10)",
+     "example": [
+      {
+       "key": "energy",
+       "label": "Energy",
+       "min": 1,
+       "max": 10
+      },
+      {
+       "key": "mood",
+       "label": "Mood",
+       "min": 1,
+       "max": 5
+      }
+     ]
+    },
+    {
+     "key": "numbers",
+     "type": "object",
+     "label": "Numbers",
+     "help": "Measured amounts: key, label, min, max, unit (e.g. hours, steps)",
+     "example": [
+      {
+       "key": "sleep_hours",
+       "label": "Sleep",
+       "min": 0,
+       "max": 16,
+       "unit": "h"
+      },
+      {
+       "key": "steps",
+       "label": "Steps",
+       "min": 0,
+       "max": 100000
+      }
+     ]
+    },
+    {
+     "key": "note_prompt",
+     "type": "text",
+     "label": "Note prompt",
+     "help": "The question for the one-line note; empty turns the note off",
+     "example": "What shipped today? (one line)"
+    },
+    {
+     "key": "windows",
+     "type": "object",
+     "label": "Averaging windows",
+     "help": "Day counts for rolling averages (1-4 of them)",
+     "example": [
+      7,
+      30
+     ]
+    }
+   ],
+   "file": "minos-1.0.0.zip",
+   "size": 15539,
+   "sha256": "8ac02266895807a5ccf78e719c77b2e7e079a804b98388aad27e7b69265a50f2"
+  },
+  {
+   "id": "pantheon",
+   "name": "Pantheon",
+   "version": "1.0.0",
+   "kind": "courier",
+   "summary": "Registry of your accounts, servers and subscriptions, with every bill normalized to a monthly and yearly cost in your currency. Starts empty.",
+   "needs": [
+    "python3"
+   ],
+   "optional_needs": null,
+   "keys": [],
+   "min_app": "0.9.0",
+   "settings": [
+    {
+     "key": "base_currency",
+     "type": "currency",
+     "label": "Base currency",
+     "help": "All costs are normalized to monthly and yearly amounts in this currency",
+     "example": "USD"
+    },
+    {
+     "key": "rates",
+     "type": "object",
+     "label": "Other currencies you pay in",
+     "help": "Currency code: how many units of it make 1 unit of the base currency. Fixed rates you set yourself (no internet).",
+     "example": {
+      "EUR": 0.92,
+      "GBP": 0.79
+     }
+    },
+    {
+     "key": "categories",
+     "type": "list",
+     "label": "Categories",
+     "help": "One short lowercase name per line",
+     "example": [
+      "hosting",
+      "email",
+      "domain",
+      "ai",
+      "streaming",
+      "other"
+     ]
+    }
+   ],
+   "file": "pantheon-1.0.0.zip",
+   "size": 22234,
+   "sha256": "b9841fe3bdea0c2672a1a98849432d1845b804896931f801fb7cf1bb9426c472"
+  },
+  {
+   "id": "plutus",
+   "name": "Plutus",
+   "version": "1.0.0",
+   "kind": "courier",
+   "summary": "Job courier: watches public Telegram job channels for the roles, seniority, places and languages you choose (LinkedIn search optional, off by default).",
+   "needs": [
+    "python3"
+   ],
+   "optional_needs": null,
+   "keys": [],
+   "min_app": "0.9.0",
+   "settings": [
+    {
+     "key": "channels",
+     "type": "list",
+     "label": "Telegram channels",
+     "help": "Public Telegram channels that post jobs, one per line: the name after t.me/ (or the full t.me link). Only channels with a public web preview at t.me/s/<name> work. Empty = no Telegram scanning yet.",
+     "example": [
+      "remote_design_jobs",
+      "t.me/pm_jobs_example"
+     ]
+    },
+    {
+     "key": "roles",
+     "type": "object",
+     "label": "Roles and their keywords",
+     "help": "Role name: list of keywords. A post matches a role when its title (or, failing that, its text) has one of the keywords as whole words; end a word with * for any ending (designer* = designers).",
+     "example": {
+      "data_science": [
+       "data scientist*",
+       "machine learning engineer*"
+      ],
+      "marketing": [
+       "growth marketer*",
+       "marketing manager*"
+      ]
+     }
+    },
+    {
+     "key": "title_only_roles",
+     "type": "list",
+     "label": "Roles that count only in titles",
+     "help": "Role names whose keywords are ignored in the body of a post (e.g. ai: every post mentions AI).",
+     "example": [
+      "ai"
+     ]
+    },
+    {
+     "key": "seniority",
+     "type": "list",
+     "label": "Seniority words",
+     "help": "If set, the job title must contain one of these. Empty = any level.",
+     "example": [
+      "senior",
+      "lead",
+      "staff",
+      "principal",
+      "head"
+     ]
+    },
+    {
+     "key": "exclude_titles",
+     "type": "list",
+     "label": "Titles to skip",
+     "help": "Extra words that drop a job when they're in its title (HR, recruiting, sales and support are always skipped).",
+     "example": [
+      "intern*",
+      "junior"
+     ]
+    },
+    {
+     "key": "locations",
+     "type": "list",
+     "label": "Places",
+     "help": "Cities, countries or regions you'd work in. Jobs located elsewhere are dropped; jobs that don't say where stay. Empty = anywhere.",
+     "example": [
+      "Berlin",
+      "Germany",
+      "Europe"
+     ]
+    },
+    {
+     "key": "include_remote",
+     "type": "bool",
+     "label": "Keep remote jobs",
+     "help": "With places set, remote jobs are kept too.",
+     "example": true
+    },
+    {
+     "key": "languages",
+     "type": "list",
+     "label": "Post languages",
+     "help": "Keep only posts written in these: en, ru, pt, es. Empty = any language.",
+     "example": [
+      "en",
+      "es"
+     ]
+    },
+    {
+     "key": "linkedin_enabled",
+     "type": "bool",
+     "label": "LinkedIn search (off by default)",
+     "help": "Reads LinkedIn's public guest job search without logging in. LinkedIn's User Agreement forbids automated collection from its site, so this is off unless you turn it on, at your own risk.",
+     "example": false
+    },
+    {
+     "key": "linkedin_searches",
+     "type": "object",
+     "label": "LinkedIn searches",
+     "help": "A list of searches: keywords, location, remote (true = LinkedIn's Remote filter), pages (1-2). At most 8.",
+     "example": [
+      {
+       "keywords": "Product Designer",
+       "location": "Worldwide",
+       "remote": true,
+       "pages": 1
+      },
+      {
+       "keywords": "Product Manager",
+       "location": "Worldwide",
+       "remote": true,
+       "pages": 1
+      }
+     ]
+    },
+    {
+     "key": "linkedin_max_details",
+     "type": "integer",
+     "label": "LinkedIn job pages per day",
+     "help": "Ceiling on job pages opened per daily LinkedIn run (it starts lower and ramps up).",
+     "min": 0,
+     "max": 40,
+     "example": 8
+    },
+    {
+     "key": "linkedin_delay_seconds",
+     "type": "number",
+     "label": "Seconds between LinkedIn requests",
+     "min": 1,
+     "max": 5,
+     "example": 5
+    }
+   ],
+   "file": "plutus-1.0.0.zip",
+   "size": 54656,
+   "sha256": "71ba4912f1fc0a1dfbf436a33908cbf7b0a06e9e0eb646ce29e918b25e0e2c57"
+  },
+  {
+   "id": "tubal",
+   "name": "Tubal",
+   "version": "1.0.0",
+   "kind": "tool",
+   "summary": "PDF forge: turns a Markdown resume, cover letter or document into a clean, ATS-friendly, single-page vector PDF.",
+   "needs": [
+    "python3",
+    "homebrew:cairo",
+    "homebrew:pango"
+   ],
+   "optional_needs": null,
+   "keys": [],
+   "min_app": "0.9.0",
+   "settings": [
+    {
+     "key": "theme",
+     "type": "choice",
+     "label": "Theme",
+     "choices": [
+      "executive",
+      "dark",
+      "clean"
+     ],
+     "help": "executive = royal-blue accents, dark = near-black, clean = minimal grey. The page stays white.",
+     "example": "executive"
+    },
+    {
+     "key": "font",
+     "type": "text",
+     "label": "Font family",
+     "help": "Any font installed on this Mac, e.g. Helvetica Neue, Avenir Next, Georgia.",
+     "example": "Helvetica Neue"
+    },
+    {
+     "key": "page_size",
+     "type": "choice",
+     "label": "Page size",
+     "choices": [
+      "a4",
+      "letter"
+     ],
+     "help": "a4 for most of the world, letter for the US and Canada.",
+     "example": "a4"
+    },
+    {
+     "key": "accent",
+     "type": "text",
+     "label": "Accent colour",
+     "help": "A hex colour like #b45309 for headings and rules. Empty = the theme's own colour.",
+     "example": ""
+    },
+    {
+     "key": "single_page",
+     "type": "bool",
+     "label": "Fit on one page",
+     "help": "Shrink spacing and type a little so a resume fits one page. Off = let it flow over several pages.",
+     "example": true
+    }
+   ],
+   "file": "tubal-1.0.0.zip",
+   "size": 25446,
+   "sha256": "9ee6c071f222b0a8a8f0fceb9dea64ebad0834bc649083b86e97582a750220b3"
+  }
+ ]
+}
