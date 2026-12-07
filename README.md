@@ -67,7 +67,8 @@ Your key is stored in the macOS Keychain. Your chats, memory and settings stay o
 - **Its own browser:** the hand button (a globe) next to the message field opens it beside the chat, with up to 6 tabs you share. It browses on its own logins, and you can browse and log in there too.
 - **Changes need your approval.** Anything that changes something (sending, moving or deleting) shows an **Allow / Deny** card first.
 - **Settings › Channels:** connect your own Telegram bot (made with @BotFather) or Discord bot to talk to it from your phone.
-- **Agents (optional):** small programs it builds for you. They need Claude Code, Codex CLI or Gemini CLI installed and logged in, and they spend that account's money. Every build asks you first, within a budget you set.
+- **It's checked, not trusted:** when a reply says something was sent, scheduled or changed and it wasn't, a ✗ line appears under the reply and the assistant gets one more turn to do it for real.
+- **Agents (optional):** small programs it builds for you, or ready-made templates you install and tailor in chat. They need Claude Code, Codex CLI or Gemini CLI installed and logged in, and they spend that account's money. Every build asks you first, within a budget you set.
 
 ## Coming soon
 

@@ -1,18 +1,18 @@
 #!/bin/zsh
-# Installs Arabella 0.8.2 into /Applications from this repo's GitHub Releases.
+# Installs Arabella 0.9.0 into /Applications from this repo's GitHub Releases.
 #   curl -fsSL https://raw.githubusercontent.com/VitaliyNikolaev777/arabella-daughter/main/install-arabella.sh | zsh
 # The Pure edition (no bundled helpers):
 #   curl -fsSL https://raw.githubusercontent.com/VitaliyNikolaev777/arabella-daughter/main/install-arabella.sh | ARABELLA_EDITION=pure zsh
 set -euo pipefail
 
-VERSION="0.8.2"
+VERSION="0.9.0"
 if [[ "${ARABELLA_EDITION:-packed}" == pure ]]; then
   DMG="Arabella-Pure-$VERSION.dmg"
-  SHA="82f1a2e2b5bfe37ab8adcca623651d231af22e883eb75451caf3b5da7f644e45"
+  SHA="3f80e3479666691c5db8aab43699106516c9f72298e28b7539761bd2d473d77d"
   APP="Arabella Pure.app"; PROC="Arabella Pure"
 else
   DMG="Arabella-$VERSION.dmg"
-  SHA="71df9c10c073f0c1425f4b6cb08af2f4e9f549d940a20d7fead21aba5ab9bae3"
+  SHA="2173150575edb60d0b7edff7f285031f4fc2031bdd2561d3c374ec77a7368764"
   APP="Arabella.app"; PROC="Arabella"
 fi
 URL="https://github.com/VitaliyNikolaev777/arabella-daughter/releases/download/v$VERSION/$DMG"
